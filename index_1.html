@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIXLAB | Phone Repairs & Accessories — Midrand</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0a0a0a; --dark:#111; --card:#161616; --card2:#1c1c1c;
+  --border:#252525; --border2:#2e2e2e;
+  --green:#00e676; --green-dim:rgba(0,230,118,0.1); --green-glow:rgba(0,230,118,0.2);
+  --white:#fff; --off:#f5f5f5; --gray:#888; --light:#bbb; --text:#ddd;
+  --red:#ff4444; --yellow:#ffd600;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --r:12px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--black);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:var(--font);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.logo-icon{
+  width:34px;height:34px;background:var(--green);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.logo-icon svg{width:20px;height:20px;}
+.logo-text{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+.logo-text span{color:#fff;}
+.nav-links{display:flex;gap:2px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--gray);padding:7px 14px;border-radius:7px;transition:all 0.2s;}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.06);}
+.nav-cta{background:var(--green);color:#000;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;border:none;transition:all 0.2s;display:inline-block;}
+.nav-cta:hover{background:#33eb8e;box-shadow:0 0 20px var(--green-glow);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:60px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:var(--black);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,230,118,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+.hero-glow{position:absolute;right:-10%;top:30%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,118,0.07) 0%,transparent 65%);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;}
+.hero-left{animation:fadeUp 0.8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.25);border-radius:100px;padding:5px 14px;margin-bottom:24px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 1.5s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-size:clamp(40px,5vw,68px);font-weight:800;line-height:1.05;color:#fff;letter-spacing:-1.5px;margin-bottom:18px;}
+.hero h1 span{color:var(--green);}
+.hero-sub{font-size:16px;font-weight:400;color:var(--gray);line-height:1.7;margin-bottom:32px;max-width:440px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;}
+.btn-green{background:var(--green);color:#000;padding:14px 28px;border-radius:9px;font-weight:700;font-size:14px;border:none;display:inline-flex;align-items:center;gap:7px;transition:all 0.2s;}
+.btn-green:hover{background:#33eb8e;box-shadow:0 0 28px var(--green-glow);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:#fff;padding:14px 28px;border-radius:9px;font-weight:600;font-size:14px;border:1px solid var(--border2);display:inline-block;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--green);color:var(--green);}
+.hero-trust{display:flex;gap:24px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);}
+.trust-icon{font-size:15px;}
+
+/* Hero visual */
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;animation:fadeUp 0.8s 0.15s ease both;}
+.phone-mockup{
+  width:260px;height:520px;
+  background:linear-gradient(145deg,#1a1a1a,#222);
+  border-radius:44px;border:2px solid var(--border2);
+  position:relative;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04);
+  overflow:visible;
+}
+.phone-mockup::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(0,230,118,0.06) 0%,transparent 100%);}
+.phone-screen{width:calc(100% - 16px);height:calc(100% - 16px);background:#0d0d0d;border-radius:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;}
+.phone-screen-logo{font-size:32px;font-weight:800;color:#fff;letter-spacing:-1px;}
+.phone-screen-logo span{color:#fff;}
+.phone-screen-tag{font-size:11px;color:var(--gray);letter-spacing:2px;text-transform:uppercase;}
+.phone-crack{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
+.repair-badge{
+  position:absolute;top:16px;right:16px;
+  background:var(--green);color:#000;
+  font-size:11px;font-weight:800;
+  padding:6px 12px;border-radius:100px;
+  white-space:nowrap;
+  box-shadow:0 8px 24px var(--green-glow);
+  animation:float 3s ease-in-out infinite;
+  z-index:2;
+}
+.price-badge{
+  position:absolute;bottom:20px;left:16px;
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:12px;padding:10px 14px;
+  animation:float 3s 1.5s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.pb-label{font-size:11px;color:var(--gray);margin-bottom:2px;}
+.pb-val{font-size:18px;font-weight:800;color:#fff;}
+
+/* ── SERVICES ── */
+.services{padding:80px 5%;background:var(--dark);}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'';width:18px;height:2px;background:var(--green);flex-shrink:0;}
+.sec-title{font-size:clamp(26px,3.5vw,42px);font-weight:800;color:#fff;letter-spacing:-0.8px;margin-bottom:8px;line-height:1.1;}
+.sec-sub{font-size:15px;color:var(--gray);margin-bottom:44px;line-height:1.7;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.svc-card{background:var(--dark);padding:36px 28px;position:relative;overflow:hidden;transition:background 0.2s;}
+.svc-card:hover{background:#151515;}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease;}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-icon{width:48px;height:48px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;}
+.svc-name{font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;}
+.svc-desc{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:14px;}
+.svc-price{font-size:13px;font-weight:700;color:var(--green);}
+
+/* ── BOOKING ── */
+.booking{padding:80px 5%;background:var(--black);}
+.booking-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;}
+.booking-info{}
+.booking-steps{display:flex;flex-direction:column;gap:20px;margin-top:32px;}
+.step{display:flex;gap:16px;align-items:flex-start;}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--green);color:#000;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-body h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}
+.step-body p{font-size:13px;color:var(--gray);line-height:1.6;}
+
+/* Booking Form */
+.booking-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;position:sticky;top:80px;}
+.form-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;}
+.form-sub{font-size:13px;color:var(--gray);margin-bottom:28px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fgrp{margin-bottom:14px;}
+.fgrp.full{grid-column:span 2;}
+.flbl{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:7px;}
+.finput{width:100%;background:var(--dark);border:1px solid var(--border2);color:var(--text);padding:12px 14px;border-radius:9px;font-family:var(--font);font-size:14px;outline:none;transition:all 0.2s;appearance:none;}
+.finput:focus{border-color:var(--green);background:#0f0f0f;box-shadow:0 0 0 3px var(--green-dim);}
+.finput::placeholder{color:#444;}
+select.finput option{background:var(--dark);}
+textarea.finput{resize:vertical;min-height:90px;}
+.form-book-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:13px;border-radius:9px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;transition:all 0.2s;}
+.btn-wa:hover{background:#20bd5a;box-shadow:0 0 20px rgba(37,211,102,0.3);}
+.btn-em{background:transparent;color:#fff;border:1px solid var(--border2);padding:13px;border-radius:9px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;transition:all 0.2s;}
+.btn-em:hover{border-color:var(--green);color:var(--green);}
+
+/* Confirmation popup */
+.confirm-box{display:none;background:var(--green-dim);border:1px solid rgba(0,230,118,0.3);border-radius:12px;padding:20px;margin-top:16px;text-align:center;}
+.confirm-box.show{display:block;}
+.confirm-ref{font-size:24px;font-weight:800;color:var(--green);letter-spacing:2px;margin:8px 0;}
+.confirm-msg{font-size:13px;color:var(--light);line-height:1.6;}
+
+/* ── ACCESSORIES ── */
+.accessories{padding:80px 5%;background:var(--dark);}
+.acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all 0.25s;cursor:pointer;}
+.acc-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.acc-img{height:180px;overflow:hidden;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:60px;}
+.acc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.acc-card:hover .acc-img img{transform:scale(1.06);}
+.acc-body{padding:16px;}
+.acc-cat{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px;}
+.acc-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.acc-price{font-size:16px;font-weight:800;color:#fff;}
+
+/* ── WHY ── */
+.why{padding:80px 5%;background:var(--black);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 22px;text-align:center;transition:all 0.2s;}
+.why-card:hover{border-color:rgba(0,230,118,0.2);transform:translateY(-3px);}
+.why-icon{font-size:32px;margin-bottom:14px;}
+.why-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.why-desc{font-size:13px;color:var(--gray);line-height:1.6;}
+
+/* ── MAP / LOCATION ── */
+.location{padding:80px 5%;background:var(--dark);}
+.location-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.loc-info{}
+.loc-info .sec-title{margin-bottom:20px;}
+.loc-detail{display:flex;flex-direction:column;gap:16px;margin-bottom:32px;}
+.loc-item{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;}
+.loc-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.loc-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:3px;}
+.loc-val{font-size:14px;color:var(--text);line-height:1.5;}
+.loc-map{border-radius:16px;overflow:hidden;border:1px solid var(--border);}
+.loc-map iframe{width:100%;height:380px;border:none;display:block;filter:grayscale(20%);}
+
+/* ── HOURS ── */
+.hours-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:20px;}
+.hours-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.hour-row{display:flex;justify-content:space-between;font-size:13px;color:var(--gray);padding:7px 0;border-bottom:1px solid var(--border);}
+.hour-row:last-child{border-bottom:none;}
+.hour-row span:first-child{font-weight:500;color:var(--light);}
+.hour-open{color:var(--green);font-weight:700;}
+
+/* ── FOOTER ── */
+footer{background:#080808;border-top:1px solid var(--border);padding:52px 5% 24px;}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.fbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.fbrand .logo-icon{width:30px;height:30px;}
+.fbrand .logo-text{font-size:18px;}
+.fdesc{font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:16px;max-width:250px;}
+.fcol h4{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
+.fcol a{display:block;font-size:13px;color:var(--gray);margin-bottom:9px;transition:color 0.2s;}
+.fcol a:hover{color:#fff;}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px;}
+.fcopy{font-size:12px;color:#444;}
+.fsocials{display:flex;gap:8px;}
+.fsoc{width:34px;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all 0.2s;}
+.fsoc:hover{border-color:var(--green);background:var(--green-dim);}
+
+/* ── WA FLOAT ── */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:998;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.4);text-decoration:none;transition:all 0.25s;}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,0.5);}
+.wa-float svg{width:26px;height:26px;fill:#fff;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--card2);border:1px solid var(--border2);border-radius:100px;padding:12px 22px;font-size:13px;color:#fff;z-index:9999;transition:all 0.3s;opacity:0;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-right{display:none;}
+  .booking-inner{grid-template-columns:1fr;}
+  .booking-form{position:static;}
+  .location-inner{grid-template-columns:1fr;}
+  .ftop{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .services-grid{grid-template-columns:1fr;}
+  .acc-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .fgrp.full{grid-column:span 1;}
+  .form-book-btns{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .acc-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .ftop{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .hero-trust{flex-direction:column;gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="logo-text">FIXLAB</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#booking">Book Repair</a>
+    <a href="#accessories">Shop</a>
+    <a href="#location">Location</a>
+  </div>
+  <a href="#booking" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-pill"><span class="pill-dot"></span>Same-Day Repairs · Midrand</div>
+      <h1>Your Device.<br><span>Fixed Fast.</span><br>Guaranteed.</h1>
+      <p class="hero-sub">Professional phone repairs, screen replacements, battery swaps and more. Walk in or book online. Located at Waterfall Walk, Cnr Langevelt Rd &amp; Ridge Rd, Vorna Valley, Midrand.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-green">📅 Book a Repair</a>
+        <a href="https://wa.me/27633444446" target="_blank" class="btn-outline">💬 WhatsApp Us</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-icon">⚡</span>Same-day service</div>
+        <div class="trust-item"><span class="trust-icon">🛡️</span>90-day warranty</div>
+        <div class="trust-item"><span class="trust-icon">✅</span>Genuine parts</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="phone-mockup">
+        <span class="repair-badge">⚡ Fixed in 30 min</span>
+        <div class="phone-screen">
+          <div class="phone-screen-logo">FIX<span>LAB</span></div>
+          <div class="phone-screen-tag">● Repair in progress</div>
+          <div style="width:80%;height:2px;background:var(--border2);border-radius:2px;margin-top:8px;">
+            <div style="width:65%;height:100%;background:var(--green);border-radius:2px;animation:prog 2s ease-in-out infinite alternate;"></div>
+          </div>
+          <style>@keyframes prog{from{width:20%;}to{width:90%;}}</style>
+        </div>
+        <div class="price-badge">
+          <div class="pb-label">Screen Repair</div>
+          <div class="pb-val">From R299</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-eyebrow">What We Fix</div>
+  <div class="sec-title">Our Repair Services</div>
+  <div class="sec-sub">Professional repairs for all major brands — iPhone, Samsung, Huawei, Xiaomi and more.</div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">📱</div>
+      <div class="svc-name">Screen Replacement</div>
+      <div class="svc-desc">Cracked or broken screen? We replace with high-quality displays for all major brands. Most repairs done in under an hour.</div>
+      <div class="svc-price">From R299</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔋</div>
+      <div class="svc-name">Battery Replacement</div>
+      <div class="svc-desc">Is your battery draining fast or not charging? We replace with genuine-grade batteries and restore your phone to full performance.</div>
+      <div class="svc-price">From R199</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💧</div>
+      <div class="svc-name">Water Damage Repair</div>
+      <div class="svc-desc">Dropped your phone in water? Don't panic. Our technicians clean, dry and restore water-damaged devices professionally.</div>
+      <div class="svc-price">From R349</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔌</div>
+      <div class="svc-name">Charging Port Repair</div>
+      <div class="svc-desc">Phone not charging or loose port? We repair or replace charging ports for all phone models quickly and reliably.</div>
+      <div class="svc-price">From R249</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📷</div>
+      <div class="svc-name">Camera Repair</div>
+      <div class="svc-desc">Blurry photos or broken camera? We repair front and rear cameras so you never miss a moment again.</div>
+      <div class="svc-price">From R299</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔧</div>
+      <div class="svc-name">General Diagnostics</div>
+      <div class="svc-desc">Not sure what's wrong? Bring it in for a free diagnostic check. We'll identify the issue and give you an honest quote.</div>
+      <div class="svc-price">FREE Diagnosis</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-info">
+      <div class="sec-eyebrow">Book Online</div>
+      <div class="sec-title">Reserve Your<br>Repair Slot</div>
+      <p style="font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:32px;">Fill in the form and we'll send you a reference number via WhatsApp or Email. Walk in at your selected time and skip the queue.</p>
+      <div class="booking-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Fill in your details</h4><p>Tell us your name, device, issue and preferred time.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Get your reference number</h4><p>We'll instantly generate a booking reference sent to you via WhatsApp or Email.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Walk in & get fixed</h4><p>Arrive at Waterfall Walk at your booked time. Show your reference and skip the queue.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Pick up your device</h4><p>Most repairs are done same-day. We'll notify you when your device is ready.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <div class="form-title">Book a Repair</div>
+      <div class="form-sub">All fields required. Reference sent instantly.</div>
+      <div class="form-row">
+        <div class="fgrp"><label class="flbl">First Name</label><input class="finput" id="bfname" placeholder="John" required></div>
+        <div class="fgrp"><label class="flbl">Last Name</label><input class="finput" id="blname" placeholder="Doe" required></div>
+      </div>
+      <div class="fgrp full"><label class="flbl">Phone Number</label><input class="finput" id="bphone" placeholder="+27 63 344 4446" required></div>
+      <div class="fgrp full"><label class="flbl">Email Address</label><input class="finput" id="bemail" type="email" placeholder="john@email.com" required></div>
+      <div class="form-row">
+        <div class="fgrp">
+          <label class="flbl">Device Brand</label>
+          <select class="finput" id="bbrand">
+            <option value="">Select brand...</option>
+            <option>Apple iPhone</option>
+            <option>Samsung Galaxy</option>
+            <option>Huawei</option>
+            <option>Xiaomi</option>
+            <option>Oppo</option>
+            <option>OnePlus</option>
+            <option>Google Pixel</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fgrp">
+          <label class="flbl">Device Model</label>
+          <input class="finput" id="bmodel" placeholder="e.g. iPhone 15 Pro">
+        </div>
+      </div>
+      <div class="fgrp full">
+        <label class="flbl">Repair Needed</label>
+        <select class="finput" id="bservice">
+          <option value="">Select service...</option>
+          <option>Screen Replacement</option>
+          <option>Battery Replacement</option>
+          <option>Water Damage Repair</option>
+          <option>Charging Port Repair</option>
+          <option>Camera Repair</option>
+          <option>Free Diagnosis</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="fgrp">
+          <label class="flbl">Preferred Date</label>
+          <input class="finput" id="bdate" type="date" min="">
+        </div>
+        <div class="fgrp">
+          <label class="flbl">Preferred Time</label>
+          <select class="finput" id="btime">
+            <option value="">Select time...</option>
+            <option>09:00 – 10:00</option>
+            <option>10:00 – 11:00</option>
+            <option>11:00 – 12:00</option>
+            <option>12:00 – 13:00</option>
+            <option>13:00 – 14:00</option>
+            <option>14:00 – 15:00</option>
+            <option>15:00 – 16:00</option>
+            <option>16:00 – 17:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgrp full"><label class="flbl">Additional Notes</label><textarea class="finput" id="bnotes" placeholder="Describe the issue or any other details..."></textarea></div>
+
+      <div class="form-book-btns">
+        <button class="btn-wa" onclick="bookViaWhatsApp()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
+          Book via WhatsApp
+        </button>
+        <button class="btn-em" onclick="bookViaEmail()">
+          ✉️ Book via Email
+        </button>
+      </div>
+
+      <div class="confirm-box" id="confirmBox">
+        <div style="font-size:13px;color:var(--gray);margin-bottom:4px;">Your Booking Reference</div>
+        <div class="confirm-ref" id="confirmRef">FL-000000</div>
+        <div class="confirm-msg" id="confirmMsg">Booking sent! Please show this reference when you arrive at FIXLAB, Waterfall Walk, Cnr Langevelt Rd &amp; Ridge Rd, Vorna Valley, Midrand.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section class="accessories" id="accessories">
+  <div class="sec-eyebrow">Shop In-Store & Online</div>
+  <div class="sec-title">Accessories & Gadgets</div>
+  <div class="sec-sub">We stock a wide range of phone accessories, gadgets and tech products in-store at Waterfall Walk.</div>
+  <div class="acc-grid">
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80" alt="Earbuds"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Audio</div>
+        <div class="acc-name">Wireless Earbuds</div>
+        <div class="acc-price">From R199</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" alt="Headphones"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Audio</div>
+        <div class="acc-name">Over-Ear Headphones</div>
+        <div class="acc-price">From R399</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&q=80" alt="Smartwatch"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Wearables</div>
+        <div class="acc-name">Smart Watches</div>
+        <div class="acc-price">From R499</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=400&q=80" alt="Phone Cases"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Protection</div>
+        <div class="acc-name">Phone Cases & Covers</div>
+        <div class="acc-price">From R49</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80" alt="Chargers"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Charging</div>
+        <div class="acc-name">Fast Chargers & Cables</div>
+        <div class="acc-price">From R99</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" alt="Gadgets"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Gadgets</div>
+        <div class="acc-name">Tech Gadgets & More</div>
+        <div class="acc-price">Various Prices</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80" alt="Tablets"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Devices</div>
+        <div class="acc-name">Tablets & iPads</div>
+        <div class="acc-price">From R1,999</div>
+      </div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-img"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=80" alt="Screen Protectors"></div>
+      <div class="acc-body">
+        <div class="acc-cat">Protection</div>
+        <div class="acc-name">Screen Protectors</div>
+        <div class="acc-price">From R49</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px;">
+    <a href="https://wa.me/27633444446?text=Hi FIXLAB! I'd like to enquire about accessories you have in stock." target="_blank" class="btn-green" style="display:inline-flex;">💬 Ask About Stock on WhatsApp</a>
+  </div>
+</section>
+
+<!-- WHY FIXLAB -->
+<section class="why">
+  <div class="sec-eyebrow">Why Choose Us</div>
+  <div class="sec-title">The FIXLAB Promise</div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Same-Day Repairs</div><div class="why-desc">Most repairs completed within 30–60 minutes while you wait or shop.</div></div>
+    <div class="why-card"><div class="why-icon">🛡️</div><div class="why-title">90-Day Warranty</div><div class="why-desc">All our repairs come with a 90-day warranty on parts and labour.</div></div>
+    <div class="why-card"><div class="why-icon">🔧</div><div class="why-title">Certified Technicians</div><div class="why-desc">Our team are trained, experienced professionals you can trust.</div></div>
+    <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Best Price Guarantee</div><div class="why-desc">Competitive pricing with no hidden costs. Free diagnosis always.</div></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div class="loc-info">
+      <div class="sec-eyebrow">Find Us</div>
+      <div class="sec-title">Visit FIXLAB</div>
+      <div class="loc-detail">
+        <div class="loc-item">
+          <span class="loc-icon">📍</span>
+          <div>
+            <div class="loc-label">Address</div>
+            <div class="loc-val">Waterfall Walk Shopping Centre<br>Cnr Langevelt Rd &amp; Ridge Rd<br>Vorna Valley, Midrand, 1686</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-icon">📞</span>
+          <div>
+            <div class="loc-label">Phone</div>
+            <div class="loc-val"><a href="tel:+27633444446" style="color:var(--green);">+27 63 344 4446</a></div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-icon">✉️</span>
+          <div>
+            <div class="loc-label">Email</div>
+            <div class="loc-val"><a href="mailto:fixlabsa@gmail.com" style="color:var(--green);">fixlabsa@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-icon">💬</span>
+          <div>
+            <div class="loc-label">WhatsApp</div>
+            <div class="loc-val"><a href="https://wa.me/27633444446" target="_blank" style="color:var(--green);">+27 63 344 4446</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-title">🕐 Store Hours</div>
+        <div class="hour-row"><span>Monday – Friday</span><span class="hour-open">09:00 – 18:00</span></div>
+        <div class="hour-row"><span>Saturday</span><span class="hour-open">09:00 – 17:00</span></div>
+        <div class="hour-row"><span>Sunday</span><span class="hour-open">10:00 – 15:00</span></div>
+        <div class="hour-row"><span>Public Holidays</span><span style="color:var(--gray);">Closed</span></div>
+      </div>
+    </div>
+    <div class="loc-map">
+      <!-- Clickable map card linking to exact Google Maps location -->
+      <a href="https://www.google.com/maps/search/Waterfall+Walk+Shopping+Centre,+Cnr+Langevelt+Rd+%26+Ridge+Rd,+Vorna+Valley,+Midrand,+1686" target="_blank" style="display:block;text-decoration:none;">
+        <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);height:380px;background:var(--card2);">
+          <iframe
+            src="https://maps.google.com/maps?q=Waterfall+Walk+Shopping+Centre,+Langevelt+Rd,+Vorna+Valley,+Midrand,+1686,+South+Africa&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="380" style="border:0;display:block;" allowfullscreen="" loading="lazy">
+          </iframe>
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.85));padding:20px;pointer-events:none;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📍</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:#fff;">Waterfall Walk Shopping Centre</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.6);">Cnr Langevelt Rd & Ridge Rd, Vorna Valley, Midrand · Click for directions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.google.com/maps/search/Waterfall+Walk+Shopping+Centre,+Cnr+Langevelt+Rd+%26+Ridge+Rd,+Vorna+Valley,+Midrand,+1686" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--green);color:#000;font-size:14px;font-weight:700;padding:14px;border-radius:10px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='#33eb8e'" onmouseout="this.style.background='var(--green)'">
+        🗺️ Open in Google Maps & Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <div class="fbrand">
+        <span class="logo-text">FIXLAB</span>
+      </div>
+      <div class="fdesc">Professional phone repairs, accessories and gadgets at Waterfall Walk, Cnr Langevelt Rd &amp; Ridge Rd, Vorna Valley, Midrand. Fast. Reliable. Guaranteed.</div>
+      <div class="fsocials">
+        <div class="fsoc" onclick="window.open('https://wa.me/27633444446','_blank')">💬</div>
+        <div class="fsoc" onclick="window.open('mailto:fixlabsa@gmail.com')">✉️</div>
+        <div class="fsoc">📘</div>
+        <div class="fsoc">📸</div>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <a href="#services">Screen Replacement</a>
+      <a href="#services">Battery Replacement</a>
+      <a href="#services">Water Damage</a>
+      <a href="#services">Charging Port</a>
+      <a href="#services">Camera Repair</a>
+      <a href="#services">Free Diagnosis</a>
+    </div>
+    <div class="fcol">
+      <h4>Shop</h4>
+      <a href="#accessories">Earbuds & Headphones</a>
+      <a href="#accessories">Smart Watches</a>
+      <a href="#accessories">Phone Cases</a>
+      <a href="#accessories">Chargers & Cables</a>
+      <a href="#accessories">Screen Protectors</a>
+      <a href="#accessories">Gadgets</a>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <a href="tel:+27633444446">📞 +27 63 344 4446</a>
+      <a href="mailto:fixlabsa@gmail.com">✉️ fixlabsa@gmail.com</a>
+      <a href="https://wa.me/27633444446" target="_blank">💬 WhatsApp</a>
+      <a href="#location">📍 Waterfall Walk, Midrand</a>
+      <a href="#booking">📅 Book a Repair</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">© 2026 FIXLAB. All rights reserved. Waterfall Walk, Cnr Langevelt Rd &amp; Ridge Rd, Vorna Valley, Midrand.</div>
+    <div class="fcopy" style="color:#333;">Repairs · Accessories · Gadgets</div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/27633444446" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// Set min date to today
+document.getElementById('bdate').min = new Date().toISOString().split('T')[0];
+
+function toast(msg) {
+  const t = document.getElementById('toastEl');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 3000);
+}
+
+function generateRef() {
+  return 'FL-' + Math.random().toString(36).substr(2,6).toUpperCase();
+}
+
+function getFormData() {
+  const fname = document.getElementById('bfname').value.trim();
+  const lname = document.getElementById('blname').value.trim();
+  const phone = document.getElementById('bphone').value.trim();
+  const email = document.getElementById('bemail').value.trim();
+  const brand = document.getElementById('bbrand').value;
+  const model = document.getElementById('bmodel').value.trim();
+  const service = document.getElementById('bservice').value;
+  const date = document.getElementById('bdate').value;
+  const time = document.getElementById('btime').value;
+  const notes = document.getElementById('bnotes').value.trim();
+
+  if (!fname || !lname || !phone || !email || !brand || !service || !date || !time) {
+    toast('⚠️ Please fill in all required fields');
+    return null;
+  }
+  return { fname, lname, phone, email, brand, model, service, date, time, notes };
+}
+
+function showConfirmation(ref, method) {
+  const box = document.getElementById('confirmBox');
+  document.getElementById('confirmRef').textContent = ref;
+  document.getElementById('confirmMsg').textContent =
+    `Booking sent via ${method}! Show reference ${ref} when you arrive at FIXLAB, Waterfall Walk, Cnr Langevelt Rd &amp; Ridge Rd, Vorna Valley, Midrand.`;
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function bookViaWhatsApp() {
+  const d = getFormData();
+  if (!d) return;
+  const ref = generateRef();
+  const msg = `*FIXLAB Repair Booking*\n\n` +
+    `*Reference:* ${ref}\n` +
+    `*Name:* ${d.fname} ${d.lname}\n` +
+    `*Phone:* ${d.phone}\n` +
+    `*Email:* ${d.email}\n` +
+    `*Device:* ${d.brand} ${d.model}\n` +
+    `*Service:* ${d.service}\n` +
+    `*Date:* ${d.date}\n` +
+    `*Time:* ${d.time}\n` +
+    `*Notes:* ${d.notes || 'None'}\n\n` +
+    `Please confirm my booking. Thank you!`;
+  window.open(`https://wa.me/27633444446?text=${encodeURIComponent(msg)}`, '_blank');
+  showConfirmation(ref, 'WhatsApp');
+  toast('✅ Opening WhatsApp with your booking!');
+}
+
+function bookViaEmail() {
+  const d = getFormData();
+  if (!d) return;
+  const ref = generateRef();
+  const subject = `FIXLAB Booking — ${ref} — ${d.fname} ${d.lname}`;
+  const body = `FIXLAB Repair Booking\n\n` +
+    `Reference: ${ref}\n` +
+    `Name: ${d.fname} ${d.lname}\n` +
+    `Phone: ${d.phone}\n` +
+    `Email: ${d.email}\n` +
+    `Device: ${d.brand} ${d.model}\n` +
+    `Service: ${d.service}\n` +
+    `Preferred Date: ${d.date}\n` +
+    `Preferred Time: ${d.time}\n` +
+    `Notes: ${d.notes || 'None'}\n\n` +
+    `Please confirm my booking. Thank you!`;
+  window.location.href = `mailto:fixlabsa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  showConfirmation(ref, 'Email');
+  toast('✅ Opening email with your booking!');
+}
+
+// Smooth nav scroll
+window.addEventListener('scroll', () => {
+  // subtle scroll effect handled by CSS
+});
+</script>
+</body>
+</html>
